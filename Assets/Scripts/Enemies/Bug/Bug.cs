@@ -3,8 +3,11 @@ using UnityEngine;
 public class Bug : EnemyBase
 {
     [SerializeField] private float moveSpeed = 3f;
+    [SerializeField] private float skin = 0.02f;
 
     private Vector2 direction;
+    private ContactFilter2D filter;
+    private readonly RaycastHit2D[] hits = new RaycastHit2D[2];
 
     private static readonly Vector2[] CardinalDirections =
     {
@@ -14,26 +17,30 @@ public class Bug : EnemyBase
     protected override void Awake()
     {
         base.Awake();
+
+        // Respect the Physics2D collision matrix for this object's layer
+        filter = new ContactFilter2D
+        {
+            useTriggers = false,
+            useLayerMask = true,
+            layerMask = Physics2D.GetLayerCollisionMask(gameObject.layer)
+        };
+
         direction = CardinalDirections[Random.Range(0, CardinalDirections.Length)];
     }
 
     private void FixedUpdate()
     {
-        rb.MovePosition(rb.position + direction * moveSpeed * Time.fixedDeltaTime);
+        float step = moveSpeed * Time.fixedDeltaTime;
+
+        if (IsBlocked(direction, step + skin))
+            direction = -direction;
+
+        rb.MovePosition(rb.position + direction * step);
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    private bool IsBlocked(Vector2 dir, float distance)
     {
-        Vector2 normal = collision.GetContact(0).normal;
-        Vector2 reflected = Vector2.Reflect(direction, normal);
-        direction = SnapToCardinal(reflected);
-    }
-
-    private Vector2 SnapToCardinal(Vector2 v)
-    {
-        if (Mathf.Abs(v.x) > Mathf.Abs(v.y))
-            return v.x > 0 ? Vector2.right : Vector2.left;
-        else
-            return v.y > 0 ? Vector2.up : Vector2.down;
+        return rb.Cast(dir, filter, hits, distance) > 0;
     }
 }
