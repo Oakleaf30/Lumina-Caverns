@@ -2829,7 +2829,7 @@ MonoBehaviour:
   frameTime: 0.1
   dangerStart: 2
   dangerEnd: 5
-  damage: 10
+  damage: 20
   hitCooldown: 0.5
 --- !u!1 &1330562810
 GameObject:
