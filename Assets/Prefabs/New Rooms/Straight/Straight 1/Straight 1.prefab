@@ -5104,6 +5104,7 @@ MonoBehaviour:
   bottomDoor: {fileID: 1281982238021436472}
   leftDoor: {fileID: 0}
   rightDoor: {fileID: 0}
+  isLadderRoom: 0
   isDungeon: 0
   isChestRoom: 0
   size: {x: 16, y: 16}
@@ -6386,7 +6387,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 3, y: 1}
   m_EdgeRadius: 0
 --- !u!114 &1281982238021436472
 MonoBehaviour:
