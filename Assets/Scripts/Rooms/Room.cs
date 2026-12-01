@@ -51,8 +51,8 @@ public class Room : MonoBehaviour
 
     void Awake()
     {
-        pathMap = transform.Find("Floor 2").GetComponent<Tilemap>();
-        wallTopMap = transform.Find("Wall Extras/Ghost Wall Top").GetComponent<Tilemap>();
+        pathMap = GetTileMap("Floor 2");
+        wallTopMap = GetTileMap("Wall Extras/Ghost Wall Top");
     }
 
     public void ApplyDungeonEntrance(Vector3 doorWorldPos, int reach, TileBase pathTile, TileBase wallTile)
@@ -70,5 +70,10 @@ public class Room : MonoBehaviour
                 if (wallTopMap.GetTile(cell) != null)
                     wallTopMap.SetTile(cell, wallTile);
             }
+    }
+
+    public Tilemap GetTileMap(string path)
+    {
+        return transform.Find(path).GetComponent<Tilemap>();
     }
 }

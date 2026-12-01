@@ -18,7 +18,7 @@ public class DungeonRoom : Room
             onDungeonCleared.Subscribe(OpenDoor);
         }
 
-        var map = transform.Find("Props/Spikes")?.GetComponent<Tilemap>();
+        var map = GetTileMap("Props/Spikes");
         SpikeManager.Instance.SetMap(map);   // null if this room has no spikes
     }
 

@@ -13,8 +13,11 @@ public class RoomSensor : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            PlayerMovement player = collision.GetComponent<PlayerMovement>();
-            player.UpdateCurrentRoom(parentRoom.RoomID);
+            PlayerMovement playerM = collision.GetComponent<PlayerMovement>();
+            playerM.UpdateCurrentRoom(parentRoom.RoomID);
+
+            PlayerHealth playerH = collision.GetComponent<PlayerHealth>();
+            playerH.liquidTilemap = parentRoom.GetTileMap("Water");
         }
     }
 }

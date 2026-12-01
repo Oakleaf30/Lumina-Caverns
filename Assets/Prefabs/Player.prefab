@@ -88,7 +88,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 508205989
-  m_SortingLayer: 5
+  m_SortingLayer: 4
   m_SortingOrder: 2
   m_Sprite: {fileID: 8807599093383656907, guid: ff50ff7bb54970e43bfc5c7b4a434f15, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -275,6 +275,9 @@ MonoBehaviour:
   healPercentage: 0.3
   healInterval: 1
   healTicks: 10
+  liquidTilemap: {fileID: 0}
+  lavaTile: {fileID: 11400000, guid: 73c4d33655f2edd489dbf22042939ec9, type: 2}
+  lavaDamage: 20
 --- !u!114 &4823664196062340702
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -381,7 +384,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4363688841941322429}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
   m_Name: 

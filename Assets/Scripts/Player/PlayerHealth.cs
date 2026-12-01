@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Tilemaps;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -26,6 +27,15 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private float healPercentage = 0.3f;
     [SerializeField] private float healInterval = 1f;
     [SerializeField] private int healTicks = 10;
+
+    [Header("Lava References")]
+    public Tilemap liquidTilemap;
+    [SerializeField] private TileBase lavaTile;
+    [SerializeField] private int lavaDamage = 20;
+    private Vector3Int lastCell;
+    private float lavaTickInterval = 0.5f;
+    TileBase currentTile;
+    float nextLavaTick;
 
     private SpriteRenderer spriteRenderer;
     private PlayerInteraction playerInteraction;
@@ -56,8 +66,22 @@ public class PlayerHealth : MonoBehaviour
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Alpha1))
-        {
             UsePotion();
+
+        if (liquidTilemap == null)
+            return;
+
+        Vector3Int cell = liquidTilemap.WorldToCell(transform.position);
+        if (cell != lastCell)
+        {
+            lastCell = cell;
+            currentTile = liquidTilemap.GetTile(cell);
+        }
+
+        if (currentTile == lavaTile && Time.time >= nextLavaTick)
+        {
+            nextLavaTick = Time.time + lavaTickInterval;
+            TakeDamage(lavaDamage);
         }
     }
 
