@@ -78,7 +78,7 @@ public class PlayerHealth : MonoBehaviour
             currentTile = liquidTilemap.GetTile(cell);
         }
 
-        if (currentTile == lavaTile && Time.time >= nextLavaTick)
+        if (currentTile == lavaTile && Time.time >= nextLavaTick && anim.GetBool("IsSwimming"))
         {
             nextLavaTick = Time.time + lavaTickInterval;
             TakeDamage(lavaDamage);
