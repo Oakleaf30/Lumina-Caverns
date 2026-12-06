@@ -8233,14 +8233,17 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4363688841941322429, guid: 20d4aa518f0c1ca45a1e1075bf72f9d9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2077010006}
   m_SourcePrefab: {fileID: 100100000, guid: 20d4aa518f0c1ca45a1e1075bf72f9d9, type: 3}
 --- !u!114 &2077010003 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8664313142872284355, guid: 20d4aa518f0c1ca45a1e1075bf72f9d9, type: 3}
   m_PrefabInstance: {fileID: 2077010002}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 2077010005}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57dc85c9b6d6ec847afd33cf3a1a7e4c, type: 3}
@@ -8251,6 +8254,28 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9155568507573545017, guid: 20d4aa518f0c1ca45a1e1075bf72f9d9, type: 3}
   m_PrefabInstance: {fileID: 2077010002}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2077010005 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4363688841941322429, guid: 20d4aa518f0c1ca45a1e1075bf72f9d9, type: 3}
+  m_PrefabInstance: {fileID: 2077010002}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2077010006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2077010005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aae92bc328c7fa149a77024a039832e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  liquidMask:
+    serializedVersion: 2
+    m_Bits: 1024
+  onWaterEnter: {fileID: 11400000, guid: 92779f78f6b81434388e8f44adbb5fb4, type: 2}
+  onWaterExit: {fileID: 11400000, guid: b51f70236b991324a8e7b8a7b1070b5c, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

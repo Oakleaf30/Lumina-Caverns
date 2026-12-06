@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 8116628600009967240}
   - component: {fileID: 444353960195450807}
   - component: {fileID: 6880798033883985594}
-  m_Layer: 0
+  - component: {fileID: 9024461475557037197}
+  m_Layer: 9
   m_Name: Ghost Wall Top
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -383,6 +384,44 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
+--- !u!19719996 &9024461475557037197
+TilemapCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 249693690511264097}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_MaximumTileChangeCount: 1000
+  m_ExtrusionFactor: 0
+  m_UseDelaunayMesh: 0
 --- !u!1 &319370977908701430
 GameObject:
   m_ObjectHideFlags: 0
@@ -2597,7 +2636,7 @@ GameObject:
   - component: {fileID: 864176553258188597}
   - component: {fileID: 6601063162311977244}
   - component: {fileID: 2008261288216249881}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Water
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2901,7 +2940,7 @@ Tilemap:
       - {fileID: 1190423200, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: 476179385, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: -156386882, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 6
+      m_AnimationSpeed: 6.0000005
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -4, y: -8, z: 0}
@@ -2961,7 +3000,7 @@ Tilemap:
       - {fileID: 1126645898, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: -1279985592, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: 1635190720, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 6
+      m_AnimationSpeed: 6.0000005
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -2, y: -7, z: 0}
@@ -3006,7 +3045,7 @@ Tilemap:
       - {fileID: 385282034, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: 70683535, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: -2048677892, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 6
+      m_AnimationSpeed: 6.0000005
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -5, y: -6, z: 0}
@@ -3359,7 +3398,7 @@ TilemapCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0

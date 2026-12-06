@@ -4017,7 +4017,7 @@ GameObject:
   - component: {fileID: 2211619150817296267}
   - component: {fileID: 3782267968398364282}
   - component: {fileID: 1936651351429971156}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Water
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4331,7 +4331,7 @@ Tilemap:
       - {fileID: 1190423200, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: 476179385, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: -156386882, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -3, y: 1, z: 0}
@@ -4346,7 +4346,7 @@ Tilemap:
       - {fileID: 1814487153, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: -1071080938, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: -1006747445, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -2, y: 1, z: 0}
@@ -4361,7 +4361,7 @@ Tilemap:
       - {fileID: 1814487153, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: -1071080938, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: -1006747445, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -1, y: 1, z: 0}
@@ -4376,7 +4376,7 @@ Tilemap:
       - {fileID: 385282034, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: 70683535, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: -2048677892, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6.0000005
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -5, y: 2, z: 0}
@@ -4391,7 +4391,7 @@ Tilemap:
       - {fileID: 1190423200, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: 476179385, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: -156386882, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -4, y: 2, z: 0}
@@ -4406,7 +4406,7 @@ Tilemap:
       - {fileID: 1702169180, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: -1235068193, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: -1649297552, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -1, y: 2, z: 0}
@@ -4421,7 +4421,7 @@ Tilemap:
       - {fileID: -969821616, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: -18802891, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: -1906033105, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 0, y: 2, z: 0}
@@ -4436,7 +4436,7 @@ Tilemap:
       - {fileID: 1814487153, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: -1071080938, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: -1006747445, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 1, y: 2, z: 0}
@@ -4451,7 +4451,7 @@ Tilemap:
       - {fileID: 1814487153, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: -1071080938, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: -1006747445, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 2, y: 2, z: 0}
@@ -4466,7 +4466,7 @@ Tilemap:
       - {fileID: 385282034, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: 70683535, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: -2048677892, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -5, y: 3, z: 0}
@@ -4481,7 +4481,7 @@ Tilemap:
       - {fileID: 1126645898, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: -1279985592, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: 1635190720, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 1, y: 3, z: 0}
@@ -4496,7 +4496,7 @@ Tilemap:
       - {fileID: 978385858, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: -1170300771, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: 1701687386, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 2, y: 3, z: 0}
@@ -4511,7 +4511,7 @@ Tilemap:
       - {fileID: -1833506260, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: -1840354509, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: -1750860791, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -5, y: 4, z: 0}
@@ -4526,7 +4526,7 @@ Tilemap:
       - {fileID: 2142419181, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: -140390501, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: 1999379823, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -4, y: 4, z: 0}
@@ -4541,7 +4541,7 @@ Tilemap:
       - {fileID: 517951875, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: 390688616, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: -1165531199, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -3, y: 4, z: 0}
@@ -4556,7 +4556,7 @@ Tilemap:
       - {fileID: 517951875, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: 390688616, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: -1165531199, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -2, y: 4, z: 0}
@@ -4571,7 +4571,7 @@ Tilemap:
       - {fileID: 517951875, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: 390688616, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: -1165531199, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -1, y: 4, z: 0}
@@ -4586,7 +4586,7 @@ Tilemap:
       - {fileID: 517951875, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: 390688616, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: -1165531199, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 0, y: 4, z: 0}
@@ -4601,7 +4601,7 @@ Tilemap:
       - {fileID: 517951875, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: 390688616, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: -1165531199, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 1, y: 4, z: 0}
@@ -4616,7 +4616,7 @@ Tilemap:
       - {fileID: -1833506260, guid: 6af0173f4941df442b799d5db6c2c98c, type: 3}
       - {fileID: -1840354509, guid: edd125f3456f4f84ba1789290049517a, type: 3}
       - {fileID: -1750860791, guid: 26d730c03c71a6541b817bb4bd97291d, type: 3}
-      m_AnimationSpeed: 1
+      m_AnimationSpeed: 6
       m_AnimationTimeOffset: 0
       m_Flags: 0
   m_TileAssetArray:
@@ -4819,7 +4819,7 @@ TilemapCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -6812,7 +6812,8 @@ GameObject:
   - component: {fileID: 9030032903983002488}
   - component: {fileID: 6354799277525584521}
   - component: {fileID: 7353910150364859611}
-  m_Layer: 0
+  - component: {fileID: 1395140118518205990}
+  m_Layer: 9
   m_Name: Ghost Wall Top
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7064,6 +7065,44 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
+--- !u!19719996 &1395140118518205990
+TilemapCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6523382509972650105}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_MaximumTileChangeCount: 1000
+  m_ExtrusionFactor: 0
+  m_UseDelaunayMesh: 0
 --- !u!1 &6604813188658777568
 GameObject:
   m_ObjectHideFlags: 0
