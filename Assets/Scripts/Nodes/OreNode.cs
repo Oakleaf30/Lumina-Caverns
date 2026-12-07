@@ -1,3 +1,4 @@
+using Lumina.VisualFX;
 using UnityEngine;
 
 public class OreNode : MonoBehaviour
@@ -29,6 +30,7 @@ public class OreNode : MonoBehaviour
     public void TakeDamage(int damageAmount)
     {
         currentHitPoints -= damageAmount;
+        StartCoroutine(VFX.Flash(spriteRenderer, Color.white));
 
         if (currentHitPoints <= 0)
         {

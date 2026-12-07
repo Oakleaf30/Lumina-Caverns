@@ -95,5 +95,31 @@ namespace Lumina.VisualFX
 
             transform.position = targetPosition;
         }
+
+        public static IEnumerator Flash(SpriteRenderer spriteRenderer, Color color)
+        {
+            if (color == Color.white)
+            {
+                MaterialPropertyBlock block = new MaterialPropertyBlock();
+
+                spriteRenderer.GetPropertyBlock(block);
+                block.SetFloat("_FlashAmount", 1f);
+                spriteRenderer.SetPropertyBlock(block);
+
+                yield return new WaitForSeconds(0.15f);
+
+                spriteRenderer.GetPropertyBlock(block);
+                block.SetFloat("_FlashAmount", 0f);
+                spriteRenderer.SetPropertyBlock(block);
+            }
+            else
+            {
+                Color originalColor = spriteRenderer.color;
+
+                spriteRenderer.color = color;
+                yield return new WaitForSeconds(0.15f);
+                spriteRenderer.color = originalColor;
+            }
+        }
     }
 }
