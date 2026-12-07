@@ -107,7 +107,7 @@ GameObject:
   - component: {fileID: 1981010407452803892}
   - component: {fileID: 2183345382513449909}
   - component: {fileID: -6765051700031800054}
-  m_Layer: 11
+  m_Layer: 7
   m_Name: Bug
   m_TagString: Enemy
   m_Icon: {fileID: 0}
