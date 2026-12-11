@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8a8c44943b5e9b499bdf23ddd51e2a6, type: 3}
+  m_Name: NodeHit
+  m_EditorClassIdentifier: 
+  clips:
+  - {fileID: 8300000, guid: 48518375f9520f44ab3eb87301e981e6, type: 3}
+  - {fileID: 8300000, guid: e980e7d2ba59cf54ba1378a95e96db66, type: 3}
+  - {fileID: 8300000, guid: d9507d7fc497d354394b12a9104976d3, type: 3}
+  - {fileID: 8300000, guid: 05684129207b72c4797b68fb0ba7471f, type: 3}
+  - {fileID: 8300000, guid: 85fbe1f1b4c2ca744908473dccf69615, type: 3}
+  volume: 1
+  pitchRange: {x: 0.9, y: 1.1}
+  cooldown: 0.05

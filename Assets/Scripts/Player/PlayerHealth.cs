@@ -12,6 +12,8 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private ItemData potion;
     [SerializeField] private GameEvent onPotionCountChanged;
     [SerializeField] private GameObject shockwavePrefab;
+    [SerializeField] private SoundData hitSFX;
+    [SerializeField] private SoundData deathSFX;
 
     private int CurrentHealth
     {
@@ -105,6 +107,7 @@ public class PlayerHealth : MonoBehaviour
         if (isInvincible) return;
 
         ApplyHealthReduction(damageAmount);
+        AudioManager.Instance.Play(hitSFX);
 
         if (CurrentHealth > 0)
         {
@@ -156,8 +159,10 @@ public class PlayerHealth : MonoBehaviour
 
     void Die()
     {
+        isInvincible = true;
         playerInteraction.SyncAnimatorDirection();
         anim.SetTrigger("Death");
+        AudioManager.Instance.Play(deathSFX);
 
         playerMovement.DisableMovement();
     }
