@@ -24,6 +24,7 @@ GameObject:
   - component: {fileID: 7962918176575475579}
   - component: {fileID: 7697361072251285724}
   - component: {fileID: 7381516429692380326}
+  - component: {fileID: 8912789947956501315}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -343,7 +344,7 @@ MonoBehaviour:
   onPotionCountChanged: {fileID: 11400000, guid: 453550468e1cc4148967571383caa0d7, type: 2}
   onBombCountChanged: {fileID: 11400000, guid: 6574395ea9a69bf4bb070fb2f8c531d2, type: 2}
   onInventoryOpen: {fileID: 11400000, guid: 0784bd1f373b5954486e0ea882c0166c, type: 2}
-  onReturnBase: {fileID: 11400000, guid: 744ae010b9e263241968556775472a9c, type: 2}
+  onBaseReturn: {fileID: 11400000, guid: 744ae010b9e263241968556775472a9c, type: 2}
   onPlayerDeath: {fileID: 11400000, guid: c5f85e852b07d9f4cb1fda685f4e6adc, type: 2}
   amulet: {fileID: 11400000, guid: b42e88f96e050ea4aa924962aa56c55e, type: 2}
   onUIOpen: {fileID: 11400000, guid: af09b3817cacbe445bd9a4efd9e0f8f6, type: 2}
@@ -386,7 +387,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4363688841941322429}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
   m_Name: 
@@ -431,3 +432,20 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+--- !u!114 &8912789947956501315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4363688841941322429}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aae92bc328c7fa149a77024a039832e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  liquidMask:
+    serializedVersion: 2
+    m_Bits: 1024
+  onWaterEnter: {fileID: 11400000, guid: 92779f78f6b81434388e8f44adbb5fb4, type: 2}
+  onWaterExit: {fileID: 11400000, guid: b51f70236b991324a8e7b8a7b1070b5c, type: 2}

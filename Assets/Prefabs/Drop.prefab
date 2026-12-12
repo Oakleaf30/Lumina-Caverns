@@ -137,3 +137,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c62ec065517f7f4cbfd7664b4a60ac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  itemSFX: {fileID: 11400000, guid: 34cd74d4fcd9a814a966cf4f45ea6b8f, type: 2}
+  rareSFX: {fileID: 11400000, guid: 49e3e7ad225f85440a818ad0d63dacf3, type: 2}

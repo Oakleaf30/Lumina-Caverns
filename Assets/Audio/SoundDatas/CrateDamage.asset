@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8a8c44943b5e9b499bdf23ddd51e2a6, type: 3}
+  m_Name: CrateDamage
+  m_EditorClassIdentifier: 
+  clips:
+  - {fileID: 8300000, guid: 76e3e87eeb9b0004fa23b2872a2b5adf, type: 3}
+  - {fileID: 8300000, guid: e6b5811df17f38b4b895bce4a022bfec, type: 3}
+  - {fileID: 8300000, guid: df385ceae26cc12469916cf76cfa351f, type: 3}
+  - {fileID: 8300000, guid: 45af8b5d3e1774b4abeca45ded178624, type: 3}
+  - {fileID: 8300000, guid: 7c36edc89d987b14a9b7e8da0c083d85, type: 3}
+  volume: 1
+  pitchRange: {x: 0.9, y: 1.1}
+  cooldown: 0.05

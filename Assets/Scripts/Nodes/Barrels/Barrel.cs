@@ -6,6 +6,8 @@ public class Barrel : MonoBehaviour
     [SerializeField] private GameObject dropPrefab;
 
     [SerializeField] private CircleCollider2D hitbox;
+    [SerializeField] private SoundData damageSFX;
+    [SerializeField] private SoundData breakSFX;
     private CircleCollider2D circleCollider;
     private SpriteRenderer spriteRenderer;
     private BarrelData barrelData;
@@ -32,6 +34,7 @@ public class Barrel : MonoBehaviour
     {
         currentHitPoints -= damageAmount;
         StartCoroutine(VFX.Flash(spriteRenderer, Color.white));
+        AudioManager.Instance.Play(damageSFX);
 
         if (currentHitPoints <= 0)
         {
@@ -41,6 +44,7 @@ public class Barrel : MonoBehaviour
 
     private void Break()
     {
+        AudioManager.Instance.Play(breakSFX);
         CalculateDrops();
         Destroy(gameObject);
     }

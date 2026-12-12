@@ -10,6 +10,7 @@ public class EnemyBase : MonoBehaviour
     [SerializeField] protected GameObject dropPrefab;
 
     [SerializeField] protected Vector3Event onEnemyLadder;
+    [SerializeField] private SoundData SFX;
 
     public int currentHealth;
     protected SpriteRenderer spriteRenderer;
@@ -55,6 +56,7 @@ public class EnemyBase : MonoBehaviour
     public void TakeDamage(HitInfo hitInfo)
     {
         currentHealth -= hitInfo.damage;
+        AudioManager.Instance.Play(SFX);
 
         if (hitInfo.isStun)
             StartCoroutine(ApplyStun(hitInfo.stunDuration));

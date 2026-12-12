@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8a8c44943b5e9b499bdf23ddd51e2a6, type: 3}
+  m_Name: NodeBreak
+  m_EditorClassIdentifier: 
+  clips:
+  - {fileID: 8300000, guid: a881bf8722aa09d4790a6db9099ea139, type: 3}
+  - {fileID: 8300000, guid: e96fdc20bec82394f9af080c3ffedb57, type: 3}
+  - {fileID: 8300000, guid: 4f55791a0a6e02e43bf4b6ef0f20b995, type: 3}
+  - {fileID: 8300000, guid: c373627278349e948836a9fb2eaefd27, type: 3}
+  volume: 1
+  pitchRange: {x: 0.9, y: 1.1}
+  cooldown: 0.05

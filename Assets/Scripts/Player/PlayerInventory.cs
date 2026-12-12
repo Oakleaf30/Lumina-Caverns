@@ -1,13 +1,15 @@
+using Lumina.VisualFX;
 using UnityEngine;
 
 public class PlayerInventory : ItemContainer
 {
     [SerializeField] private GameEvent onInventoryOpen;
-    [SerializeField] private GameEvent onReturnBase;
+    [SerializeField] private GameEvent onBaseReturn;
     [SerializeField] private GameEvent onPlayerDeath;
     [SerializeField] private ItemData amulet;
     [SerializeField] private GameEvent onUIOpen;
     [SerializeField] private ItemEvent onItemCollected;
+    [SerializeField] private SoundData SFX;
 
     private RunState RunState => GameSession.Instance.runState;
     private BaseStorage Storage => BaseStorage.Current;
@@ -15,13 +17,13 @@ public class PlayerInventory : ItemContainer
 
     private void OnEnable()
     {
-        onReturnBase.Subscribe(ReturnToBase);
+        onBaseReturn.Subscribe(ReturnToBase);
         onPlayerDeath.Subscribe(ApplyDeathPenalty);
     }
 
     private void OnDisable()
     {
-        onReturnBase.Unsubscribe(ReturnToBase);
+        onBaseReturn.Unsubscribe(ReturnToBase);
         onPlayerDeath.Unsubscribe(ApplyDeathPenalty);
     }
 
@@ -41,6 +43,7 @@ public class PlayerInventory : ItemContainer
 
     private void ReturnToBase()
     {
+        AudioManager.Instance.Play(SFX);
         DepositItems();
         GameSession.Instance.ExitMines();
     }

@@ -139,5 +139,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   onLadderCheck: {fileID: 11400000, guid: c690024fe75201e43b9fcdc65627d22e, type: 2}
   dropPrefab: {fileID: 3943490826253954512, guid: e9b3ded8042f33547a5fbe33d72ca958, type: 3}
-  SFX: {fileID: 11400000, guid: 026908af86fb72b4b986365fd0a8f551, type: 2}
+  damageSFX: {fileID: 11400000, guid: 026908af86fb72b4b986365fd0a8f551, type: 2}
+  breakSFX: {fileID: 11400000, guid: 3659b5d52683a8d4b8a10c734e32eb7e, type: 2}
   currentHitPoints: 0

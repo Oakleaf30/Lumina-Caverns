@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerEnchants : MonoBehaviour
+public class PlayerEnchants : MonoBehaviour //NOT IN USE
 {
     [SerializeField] private GameEvent onBaseReturn;
 

@@ -1,9 +1,12 @@
+using Lumina.VisualFX;
 using UnityEngine;
 
 public class Chest : MonoBehaviour
 {
     [SerializeField] private GameEvent onChestOpen;
     [SerializeField] private GameObject dropPrefab;
+    [SerializeField] private SoundData openSFX;
+    [SerializeField] private SoundData spawnSFX;
 
     private SpriteRenderer spriteRenderer;
     private Animator animator;
@@ -21,6 +24,8 @@ public class Chest : MonoBehaviour
 
     public void InitialiseImmediate(ChestData data)
     {
+        AudioManager.Instance.Play(spawnSFX);
+
         chestData = data;
 
         animator.enabled = false;
@@ -48,6 +53,7 @@ public class Chest : MonoBehaviour
     private void Open()
     {
         animator.enabled = true;
+        AudioManager.Instance.Play(openSFX);
     }
 
     public void SpawnLoot()

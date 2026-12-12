@@ -105,6 +105,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   onChestOpen: {fileID: 11400000, guid: 7185f3b64a8efe148aa6b421bbbc78ae, type: 2}
   dropPrefab: {fileID: 3943490826253954512, guid: e9b3ded8042f33547a5fbe33d72ca958, type: 3}
+  openSFX: {fileID: 11400000, guid: 890d7002564bda14aa8396e3c2e0260b, type: 2}
+  spawnSFX: {fileID: 11400000, guid: 46a72b080ace2494e86dba9be34dd223, type: 2}
   overrideChestData: {fileID: 0}
 --- !u!95 &4253417290662233113
 Animator:

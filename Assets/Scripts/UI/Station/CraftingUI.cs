@@ -69,7 +69,7 @@ public class CraftingUI : TabPanelUI
             case SelectedItem.Bomb:
                 infoText.text = "Destroys nodes in a small radius\n" +
                                 "Max carry capacity of 3\n" +
-                                "Press 2 to drink";
+                                "Press 2 to use";
                 break;
             case SelectedItem.Amulet:
                 infoText.text = "Prevents you from losing items when you die\n" +

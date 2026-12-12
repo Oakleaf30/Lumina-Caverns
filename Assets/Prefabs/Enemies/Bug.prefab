@@ -200,6 +200,7 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: 324a8fd2625dab14b979d03fb3d1ab2b, type: 2}
   dropPrefab: {fileID: 3943490826253954512, guid: e9b3ded8042f33547a5fbe33d72ca958, type: 3}
   onEnemyLadder: {fileID: 11400000, guid: a12e5928341c39246a4e681709506d40, type: 2}
+  SFX: {fileID: 11400000, guid: 2785e4f974594864c9027dc3fd4efd69, type: 2}
   currentHealth: 0
   isDungeonType: 0
   onDungeonEnemyDeath: {fileID: 0}

@@ -26,6 +26,9 @@ public class LadderTile : MonoBehaviour
     [SerializeField] private BiomeData coalFloor;
     [SerializeField] private BiomeData infestedFloor;
 
+    [Header("References")]
+    [SerializeField] private SoundData SFX;
+
     private int numberOfNodes = 0;
     private float ladderChance;
     private float shaftChance;
@@ -66,6 +69,7 @@ public class LadderTile : MonoBehaviour
 
     private void LoadMines()
     {
+        AudioManager.Instance.Play(SFX);
         ScreenFader.Instance.TransitionToScene("Mine");
         GameSession.Instance.runState.currentFloor++;
     }

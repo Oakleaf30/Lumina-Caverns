@@ -140,6 +140,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dropPrefab: {fileID: 3943490826253954512, guid: e9b3ded8042f33547a5fbe33d72ca958, type: 3}
   hitbox: {fileID: 1992695855539910697}
+  damageSFX: {fileID: 11400000, guid: 47c13cab6a85bac43aa7289fbcb4f9ce, type: 2}
+  breakSFX: {fileID: 11400000, guid: d2684ab49ef76db4aaa6cfe28f4f2964, type: 2}
 --- !u!1 &1778988041524660283
 GameObject:
   m_ObjectHideFlags: 0

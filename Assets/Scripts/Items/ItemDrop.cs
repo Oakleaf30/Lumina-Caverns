@@ -1,9 +1,12 @@
+using Lumina.VisualFX;
 using UnityEngine;
 
 public class ItemDrop : MonoBehaviour
 {
     private ItemData itemData;
     private SpriteRenderer spriteRenderer;
+    [SerializeField] private SoundData itemSFX;
+    [SerializeField] private SoundData rareSFX;
 
     private void Awake()
     {
@@ -27,7 +30,19 @@ public class ItemDrop : MonoBehaviour
             else
                 collision.GetComponent<PlayerInventory>().AddItem(itemData, 1);
 
+            PlaySound();
             Destroy(gameObject);
+        }
+    }
+
+    private void PlaySound()
+    {
+        if (itemData.category != ItemCategory.Gem)
+        {
+            AudioManager.Instance.Play(itemSFX);
+        } else
+        {
+            AudioManager.Instance.Play(rareSFX);
         }
     }
 }

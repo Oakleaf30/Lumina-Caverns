@@ -3,6 +3,7 @@ using UnityEngine;
 public class BaseLadder : MonoBehaviour
 {
     [SerializeField] private GameEvent onLadderUsed;
+    [SerializeField] private SoundData SFX;
 
     private void OnEnable()
     {
@@ -16,6 +17,7 @@ public class BaseLadder : MonoBehaviour
 
     private void LoadMines()
     {
+        AudioManager.Instance.Play(SFX);
         ScreenFader.Instance.TransitionToScene("Mine");
         GameSession.Instance.runState.currentFloor++;
     }

@@ -5,7 +5,8 @@ public class OreNode : MonoBehaviour
 {
     [SerializeField] private Vector3Event onLadderCheck;
     [SerializeField] private GameObject dropPrefab;
-    [SerializeField] private SoundData SFX;
+    [SerializeField] private SoundData damageSFX;
+    [SerializeField] private SoundData breakSFX;
 
     private CircleCollider2D circleCollider;
     private SpriteRenderer spriteRenderer;
@@ -32,7 +33,7 @@ public class OreNode : MonoBehaviour
     {
         currentHitPoints -= damageAmount;
         StartCoroutine(VFX.Flash(spriteRenderer, Color.white));
-        AudioManager.Instance.Play(SFX);
+        AudioManager.Instance.Play(damageSFX);
 
         if (currentHitPoints <= 0)
         {
@@ -43,6 +44,7 @@ public class OreNode : MonoBehaviour
     public void BreakNode()
     {
         CalculateDrops();
+        AudioManager.Instance.Play(breakSFX);
 
         onLadderCheck.Raise(transform.position);
         Destroy(gameObject);
