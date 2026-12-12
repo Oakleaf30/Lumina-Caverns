@@ -2,15 +2,11 @@ using UnityEngine;
 
 public class SoundOnEvent : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] GameEvent gameEvent;   // adapt to your event system
+    [SerializeField] SoundData sound;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    void OnEnable() => gameEvent.Subscribe(Play);
+    void OnDisable() => gameEvent.Unsubscribe(Play);
+
+    void Play() => AudioManager.Instance.Play(sound);
 }

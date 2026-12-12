@@ -100,7 +100,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f03a0a1abd431e4a9b202fcadae3b9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  explosionDelay: 0
+  explosionDelay: 2
   explosionRadius: 1
   layer:
     serializedVersion: 2
@@ -109,3 +109,5 @@ MonoBehaviour:
   spriteRenderer: {fileID: 5222645707953097698}
   explosionSprite: {fileID: 6766337892260513163, guid: cfb427c7302b5da4899fe0428e0bea97, type: 3}
   fadeDuration: 1
+  hissSFX: {fileID: 11400000, guid: 25383c2931116564b984aa05a0823618, type: 2}
+  bombSFX: {fileID: 11400000, guid: b5d7866bd1ec3d94495f91ffcc3306dc, type: 2}

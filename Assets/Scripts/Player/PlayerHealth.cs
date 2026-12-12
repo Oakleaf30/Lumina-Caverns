@@ -1,4 +1,5 @@
 using System.Collections;
+using Lumina.VisualFX;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
@@ -14,6 +15,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private GameObject shockwavePrefab;
     [SerializeField] private SoundData hitSFX;
     [SerializeField] private SoundData deathSFX;
+    [SerializeField] private SoundData potionSFX;
 
     private int CurrentHealth
     {
@@ -176,6 +178,7 @@ public class PlayerHealth : MonoBehaviour
     {
         if (Storage.GetQuantity(potion) > 0 && RunState.currentHealth < RunState.armour.maxHealth)
         {
+            AudioManager.Instance.Play(potionSFX);
             StartCoroutine(Heal());
             Storage.RemoveItem(potion, 1);
             onPotionCountChanged.Raise();

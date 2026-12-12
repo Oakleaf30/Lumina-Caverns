@@ -17,6 +17,10 @@ MonoBehaviour:
   - {fileID: 8300000, guid: e96fdc20bec82394f9af080c3ffedb57, type: 3}
   - {fileID: 8300000, guid: 4f55791a0a6e02e43bf4b6ef0f20b995, type: 3}
   - {fileID: 8300000, guid: c373627278349e948836a9fb2eaefd27, type: 3}
-  volume: 1
+  volume: 0.6
   pitchRange: {x: 0.9, y: 1.1}
   cooldown: 0.05
+  rampPitch: 0
+  rampSemitones: 1
+  rampMaxSteps: 12
+  rampResetTime: 0.6

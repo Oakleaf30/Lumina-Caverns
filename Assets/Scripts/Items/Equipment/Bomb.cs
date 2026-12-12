@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Lumina.VisualFX;
 using UnityEngine;
 
 public class Bomb : MonoBehaviour
@@ -15,12 +16,17 @@ public class Bomb : MonoBehaviour
     [SerializeField] private Sprite explosionSprite;
     [SerializeField] private float fadeDuration = 3f;
 
+    [Header("References")]
+    [SerializeField] private SoundData hissSFX;
+    [SerializeField] private SoundData bombSFX;
+
     private bool isBomb = true;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        AudioManager.Instance.Play(hissSFX);
         spriteRenderer = GetComponent<SpriteRenderer>();
         StartCoroutine(Explode());
     }
@@ -36,7 +42,8 @@ public class Bomb : MonoBehaviour
     private IEnumerator Explode()
     {
         yield return new WaitForSeconds(explosionDelay);
-        
+
+        AudioManager.Instance.Play(bombSFX);
         spriteRenderer.sprite = explosionSprite;
         StartCoroutine(FadeOut());
 

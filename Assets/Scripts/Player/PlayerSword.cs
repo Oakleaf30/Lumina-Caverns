@@ -1,3 +1,4 @@
+using Lumina.VisualFX;
 using UnityEngine;
 
 public class PlayerSword : MonoBehaviour
@@ -6,6 +7,7 @@ public class PlayerSword : MonoBehaviour
     [SerializeField] private GameEvent onSwordSwing;
     [SerializeField] private EquipmentRegistry registry;
     [SerializeField] private GameObject explosionPrefab;
+    [SerializeField] private SoundData SFX;
 
     private Animator anim;
     private PlayerInteraction playerInteraction;
@@ -124,6 +126,11 @@ public class PlayerSword : MonoBehaviour
 
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(attackOrigin, attackRadius);
+    }
+
+    public void PlaySound()
+    {
+        AudioManager.Instance.Play(SFX);
     }
 }
 

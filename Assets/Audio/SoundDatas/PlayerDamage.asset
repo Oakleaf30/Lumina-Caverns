@@ -14,6 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   clips:
   - {fileID: 8300000, guid: 2570cfda1ae886c4f9178189de352d29, type: 3}
-  volume: 1
+  volume: 0.8
   pitchRange: {x: 0.9, y: 1.1}
   cooldown: 0.05
+  rampPitch: 0
+  rampSemitones: 1
+  rampMaxSteps: 12
+  rampResetTime: 0.6

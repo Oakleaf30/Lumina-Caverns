@@ -7998,7 +7998,7 @@ MonoBehaviour:
   dungeonEntranceReach: 3
   dungeonPathTile: {fileID: 11400000, guid: cce860e1e0f13934f84fa7d3fdd4e7e9, type: 2}
   dungeonWallTopTile: {fileID: 11400000, guid: 82cd34676d1c3fe4f98c3e543924d3b6, type: 2}
-  dungeonChestRoomChance: 0
+  dungeonChestRoomChance: 1
   itemGenerator: {fileID: 1376388035}
   enemyGenerator: {fileID: 4377858}
   cauldron: {fileID: 882703437}
