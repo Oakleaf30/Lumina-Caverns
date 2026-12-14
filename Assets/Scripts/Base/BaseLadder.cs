@@ -18,6 +18,7 @@ public class BaseLadder : MonoBehaviour
     private void LoadMines()
     {
         AudioManager.Instance.Play(SFX);
+        AudioManager.Instance.PlayMinesMusic();
         ScreenFader.Instance.TransitionToScene("Mine");
         GameSession.Instance.runState.currentFloor++;
     }

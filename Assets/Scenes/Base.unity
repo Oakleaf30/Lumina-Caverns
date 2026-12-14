@@ -26467,6 +26467,19 @@ MonoBehaviour:
   sfxGroup: {fileID: 7173493055705103045, guid: a32cfeb0d4819b84288b7755c8281969, type: 2}
   musicGroup: {fileID: 7278006052328077753, guid: a32cfeb0d4819b84288b7755c8281969, type: 2}
   poolSize: 12
+  baseMusic: {fileID: 8300000, guid: 52db3d875e04a6046aa1f789aa2616dd, type: 3}
+  minesMusic:
+  - {fileID: 8300000, guid: efc95eccfdf3d9f49bb14aeebdfd184c, type: 3}
+  - {fileID: 8300000, guid: 003b6e67bcb97044f923ae2a4a905393, type: 3}
+  - {fileID: 8300000, guid: a7c22370a187aec408d67cc413ae2f45, type: 3}
+  - {fileID: 8300000, guid: 93df0258b8905384a8f050f2cb902736, type: 3}
+  - {fileID: 8300000, guid: 83a6f15f9e25611448648bd9af3112f7, type: 3}
+  - {fileID: 8300000, guid: 3e57046417540244f83099fa311fc5f0, type: 3}
+  - {fileID: 8300000, guid: 7b731a5a10ce7d940b4ae4821916f9d4, type: 3}
+  - {fileID: 8300000, guid: a529454948fb2c04b95cc61ecee282cd, type: 3}
+  - {fileID: 8300000, guid: 36a6138e3b7fd70448587c219543ee70, type: 3}
+  - {fileID: 8300000, guid: d736ec1dab43e224aac35f2c37ae6d95, type: 3}
+  - {fileID: 8300000, guid: 2f8a78390bc954a49b987ea0ed6f1948, type: 3}
 --- !u!4 &2134936746
 Transform:
   m_ObjectHideFlags: 0

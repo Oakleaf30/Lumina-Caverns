@@ -44,8 +44,10 @@ public class PlayerInventory : ItemContainer
     private void ReturnToBase()
     {
         AudioManager.Instance.Play(SFX);
+        AudioManager.Instance.PlayBaseMusic();
         DepositItems();
         GameSession.Instance.ExitMines();
+
     }
 
     public override void AddItem(ItemData item, int amount)

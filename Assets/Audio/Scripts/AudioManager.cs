@@ -14,10 +14,15 @@ public class AudioManager : MonoBehaviour
     [Header("Settings")]
     [SerializeField] int poolSize = 12;
 
+    [Header("Music")]
+    [SerializeField] AudioClip baseMusic;
+    [SerializeField] AudioClip[] minesMusic;
+
     AudioSource[] pool;
     AudioSource musicSource;
     int next;
     readonly Dictionary<SoundData, float> lastPlayed = new Dictionary<SoundData, float>();
+
     struct RampState
     {
         public int step;
@@ -25,6 +30,12 @@ public class AudioManager : MonoBehaviour
     }
 
     readonly Dictionary<SoundData, RampState> ramps = new Dictionary<SoundData, RampState>();
+
+    // Music playlist state
+    AudioClip[] basePlaylist;
+    AudioClip[] playlist;
+    int playlistIndex;
+    bool musicStopped;
 
     void Awake()
     {
@@ -48,8 +59,15 @@ public class AudioManager : MonoBehaviour
         // Music source
         musicSource = gameObject.AddComponent<AudioSource>();
         musicSource.outputAudioMixerGroup = musicGroup;
-        musicSource.loop = true;
         musicSource.playOnAwake = false;
+
+        // Stored once so repeat calls to PlayBaseMusic are recognised
+        basePlaylist = new[] { baseMusic };
+    }
+
+    void Update()
+    {
+        UpdateMusic();
     }
 
     // ---------- SFX (called by direct calls AND by SoundOnEvent) ----------
@@ -94,14 +112,52 @@ public class AudioManager : MonoBehaviour
 
     // ---------- Music ----------
 
+    public void PlayBaseMusic() => PlayPlaylist(basePlaylist);
+    public void PlayMinesMusic() => PlayPlaylist(minesMusic);
+
+    public void PlayPlaylist(AudioClip[] clips)
+    {
+        if (clips == null || clips.Length == 0) return;
+        if (playlist == clips && !musicStopped) return; // already on this playlist
+
+        playlist = clips;
+        musicStopped = false;
+        playlistIndex = Random.Range(0, clips.Length);
+        musicSource.loop = clips.Length == 1; // single track loops itself
+        musicSource.clip = clips[playlistIndex];
+        musicSource.Play();
+    }
+
+    void UpdateMusic()
+    {
+        if (musicStopped || playlist == null || playlist.Length < 2) return;
+
+        if (!musicSource.isPlaying)
+        {
+            playlistIndex = (playlistIndex + 1) % playlist.Length;
+            musicSource.clip = playlist[playlistIndex];
+            musicSource.Play();
+        }
+    }
+
+    // Plays a single clip on loop, outside the playlist system
     public void PlayMusic(AudioClip clip)
     {
-        if (clip == null || musicSource.clip == clip) return; // already playing
+        if (clip == null) return;
+        if (musicSource.clip == clip && musicSource.isPlaying) return; // already playing
+
+        playlist = null;
+        musicStopped = false;
+        musicSource.loop = true;
         musicSource.clip = clip;
         musicSource.Play();
     }
 
-    public void StopMusic() => musicSource.Stop();
+    public void StopMusic()
+    {
+        musicStopped = true;
+        musicSource.Stop();
+    }
 
     // ---------- Volume (for your settings sliders, value 0.0001 to 1) ----------
 
