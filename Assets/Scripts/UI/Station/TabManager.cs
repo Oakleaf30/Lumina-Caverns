@@ -39,18 +39,22 @@ public class TabManager : StationUI
 
     private void UpdateTab()
     {
-        switch (tab)
-        {
-            case Tab.First:
-                firstUI.gameObject.SetActive(true);
-                secondUI.gameObject.SetActive(false);
-                firstUI.UpdateDisplay();
-                break;
-            case Tab.Second:
-                firstUI.gameObject.SetActive(false);
-                secondUI.gameObject.SetActive(true);
-                secondUI.UpdateDisplay();
-                break;
-        }
+        bool firstSelected = tab == Tab.First;
+
+        firstUI.gameObject.SetActive(firstSelected);
+        secondUI.gameObject.SetActive(!firstSelected);
+
+        if (firstSelected)
+            firstUI.UpdateDisplay();
+        else
+            secondUI.UpdateDisplay();
+
+        firstTabButton.image.sprite = firstSelected
+            ? firstTabButton.spriteState.selectedSprite
+            : firstTabButton.spriteState.disabledSprite; // Replace with normal sprite
+
+        secondTabButton.image.sprite = !firstSelected
+            ? secondTabButton.spriteState.selectedSprite
+            : secondTabButton.spriteState.disabledSprite; // Replace with normal sprite
     }
 }

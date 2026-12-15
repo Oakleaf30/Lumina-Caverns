@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public abstract class StationUI : MonoBehaviour
 {
@@ -28,6 +29,7 @@ public abstract class StationUI : MonoBehaviour
     {
         if (menuPanel != null) menuPanel.SetActive(true);
         Time.timeScale = 0f;
+        EventSystem.current.SetSelectedGameObject(null);
         onUIOpen.Raise();
     }
 
