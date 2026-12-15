@@ -31,7 +31,7 @@ public class ItemTooltipTrigger : MonoBehaviour, IPointerEnterHandler, IPointerE
     private void AdaptArmour()
     {
         header = item.displayName;
-        body = RunState.armour.maxHealth.ToString();
+        body = $"Health: {RunState.armour.maxHealth.ToString()}";
     }
 
     private void AdaptItem()
