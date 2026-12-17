@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,41 +5,29 @@ using UnityEngine.UI;
 public class EnchanterUI : StationUI
 {
     [Header("UI Elements")]
+    [SerializeField] private GameObject enchantPanel;
+    [SerializeField] private InventorySlotUI equipmentSlot;
     [SerializeField] private InventorySlotUI oreSlot;
     [SerializeField] private InventorySlotUI gemSlot;
     [SerializeField] private TextMeshProUGUI infoText;
     [SerializeField] private Button button;
     [SerializeField] private Button diamondButton;
-    [SerializeField] private TMP_Dropdown dropdown;
+    [SerializeField] private Button switchButton;
 
     [Header("References")]
     [SerializeField] private ItemData[] gems;
-    
+    private int index = 0;
 
     private BaseStorage Storage => BaseStorage.Current;
+    private RunState RunState => GameSession.Instance.runState;
 
     private EnchantData enchant;
     private EnchantSlot selectedSlot;
 
-    private void Start()
-    {
-        dropdown.ClearOptions();
-
-        List<TMP_Dropdown.OptionData> options = new List<TMP_Dropdown.OptionData>();
-        foreach (var gem in gems)
-            options.Add(new TMP_Dropdown.OptionData(gem.displayName, gem.icon, Color.white));
-
-        dropdown.AddOptions(options);
-    }
-
-    protected override void OpenMenu()
-    {
-        base.OpenMenu();
-        UpdateDisplay(gems[dropdown.value]);
-    }
-
     private void UpdateDisplay(ItemData gem)
     {
+        enchantPanel.SetActive(true);
+
         enchant = EnchantDatabase.GetEnchant(selectedSlot, gem);
 
         oreSlot.SetRequired(enchant.requiredMagicOre, enchant.magicOreAmount);
@@ -49,11 +36,6 @@ public class EnchanterUI : StationUI
         infoText.text = enchant.description;
         button.interactable = CanEnchant();
         diamondButton.interactable = CanUseDiamond();
-    }
-
-    public void DropdownChanged()
-    {
-        UpdateDisplay(gems[dropdown.value]);
     }
 
     private bool CanEnchant()
@@ -95,21 +77,30 @@ public class EnchanterUI : StationUI
         UpdateDisplay(enchant.requiredGem);
     }
 
+    public void SwitchGems()
+    {
+        index = (index + 1) % gems.Length;
+        UpdateDisplay(gems[index]);
+    }
+
     public void OnPickaxeTabSelected()
     {
         selectedSlot = EnchantSlot.Pickaxe;
-        UpdateDisplay(gems[dropdown.value]);
+        equipmentSlot.Set(RunState.pickaxe, 0, SlotDisplayMode.Equipment);
+        UpdateDisplay(gems[index]);
     }
 
     public void OnArmourTabSelected()
     {
         selectedSlot = EnchantSlot.Armour;
-        UpdateDisplay(gems[dropdown.value]);
+        equipmentSlot.Set(RunState.armour, 0, SlotDisplayMode.Equipment);
+        UpdateDisplay(gems[index]);
     }
 
     public void OnSwordTabSelected()
     {
         selectedSlot = EnchantSlot.Sword;
-        UpdateDisplay(gems[dropdown.value]);
+        equipmentSlot.Set(RunState.sword, 0, SlotDisplayMode.Equipment);
+        UpdateDisplay(gems[index]);
     }
 }
