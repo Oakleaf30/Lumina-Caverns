@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: Repulsion
   m_EditorClassIdentifier: 
   enchantId: repulsion
-  description: Periodically release a damaging wave after being hit that pushes back
-    enemies
+  description: Periodically releases a damaging shockwave when hit
   requiredGem: {fileID: 11400000, guid: 9757768cc32a0f441aa30f9d6123748f, type: 2}
   requiredMagicOre: {fileID: 11400000, guid: 74fb11370d0faf14b82b2456a3881676, type: 2}
   magicOreAmount: 10

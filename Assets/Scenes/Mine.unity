@@ -199,7 +199,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spawnMarker: {fileID: 11400000, guid: 2286d3c407bdf0444ad5bdc4219e4b61, type: 2}
   ladder: {fileID: 1595070568}
-  dungeonCounter: {fileID: 1813049547}
+  dungeonCounter: {fileID: 0}
 --- !u!1001 &91284988
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6431,6 +6431,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -50
       objectReference: {fileID: 0}
+    - target: {fileID: 3584598736130051815, guid: 31f8031beab80ca48a0b4d3d078b6856, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4562930256714136057, guid: 31f8031beab80ca48a0b4d3d078b6856, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -6470,11 +6474,43 @@ PrefabInstance:
     - target: {fileID: 6006978211584902518, guid: 31f8031beab80ca48a0b4d3d078b6856, type: 3}
       propertyPath: counter
       value: 
-      objectReference: {fileID: 1751681880}
+      objectReference: {fileID: 0}
     - target: {fileID: 6006978211584902518, guid: 31f8031beab80ca48a0b4d3d078b6856, type: 3}
       propertyPath: onEnemyDeath
       value: 
       objectReference: {fileID: 11400000, guid: 0ad0edd07219eac489ae7a5386ecad10, type: 2}
+    - target: {fileID: 7054072244189793336, guid: 31f8031beab80ca48a0b4d3d078b6856, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7054072244189793336, guid: 31f8031beab80ca48a0b4d3d078b6856, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7054072244189793336, guid: 31f8031beab80ca48a0b4d3d078b6856, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7054072244189793336, guid: 31f8031beab80ca48a0b4d3d078b6856, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7804353412331869279, guid: 31f8031beab80ca48a0b4d3d078b6856, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7804353412331869279, guid: 31f8031beab80ca48a0b4d3d078b6856, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7804353412331869279, guid: 31f8031beab80ca48a0b4d3d078b6856, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7804353412331869279, guid: 31f8031beab80ca48a0b4d3d078b6856, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8332009668191900476, guid: 31f8031beab80ca48a0b4d3d078b6856, type: 3}
       propertyPath: m_Name
       value: HUD Canvas
@@ -8017,28 +8053,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1751681880 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3639616722126858416, guid: 31f8031beab80ca48a0b4d3d078b6856, type: 3}
-  m_PrefabInstance: {fileID: 560741495}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1813049547 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6006978211584902518, guid: 31f8031beab80ca48a0b4d3d078b6856, type: 3}
-  m_PrefabInstance: {fileID: 560741495}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08b818b68e321284eb6fbafaa17cc477, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &2063493089
 GameObject:
   m_ObjectHideFlags: 0

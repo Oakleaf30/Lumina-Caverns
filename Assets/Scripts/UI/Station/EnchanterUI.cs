@@ -24,8 +24,12 @@ public class EnchanterUI : StationUI
     private EnchantData enchant;
     private EnchantSlot selectedSlot;
 
+    public bool enchantActive;
+
     private void UpdateDisplay(ItemData gem)
     {
+        enchantActive = RunState.equippedEnchants.ContainsKey(selectedSlot) && !button.interactable;
+
         enchantPanel.SetActive(true);
 
         enchant = EnchantDatabase.GetEnchant(selectedSlot, gem);
@@ -38,6 +42,13 @@ public class EnchanterUI : StationUI
         diamondButton.interactable = CanUseDiamond();
     }
 
+    private bool IsAlreadyFresh()
+    {
+        return RunState.equippedEnchants.TryGetValue(selectedSlot, out var active) &&
+               active.data == enchant &&
+               active.runsRemaining == enchant.runsPerEnchant;
+    }
+
     private bool CanEnchant()
     {
         if (Storage.GetQuantity(enchant.requiredMagicOre) < enchant.magicOreAmount)
@@ -46,12 +57,24 @@ public class EnchanterUI : StationUI
         if (Storage.GetQuantity(enchant.requiredGem) < 1)
             return false;
 
+        if (IsAlreadyFresh())
+            return false;
+
         return true;
     }
 
     private bool CanUseDiamond()
     {
-        return !button.interactable && Storage.GetQuantity("diamond") > 0;
+        if (button.interactable)
+            return false;
+
+        if (Storage.GetQuantity("diamond") < 1)
+            return false;
+
+        if (IsAlreadyFresh())
+            return false;
+
+        return true;
     }
 
     public void NormalEnchant()
@@ -69,7 +92,7 @@ public class EnchanterUI : StationUI
     private void Enchant()
     {
         Storage.RemoveItem(enchant.requiredMagicOre, enchant.magicOreAmount); // Since requires magic ore either way
-        GameSession.Instance.runState.equippedEnchants[selectedSlot] = new ActiveEnchant
+        RunState.equippedEnchants[selectedSlot] = new ActiveEnchant
         {
             data = enchant,
             runsRemaining = enchant.runsPerEnchant
@@ -102,5 +125,17 @@ public class EnchanterUI : StationUI
         selectedSlot = EnchantSlot.Sword;
         equipmentSlot.Set(RunState.sword, 0, SlotDisplayMode.Equipment);
         UpdateDisplay(gems[index]);
+    }
+
+    public override void CloseMenu()
+    {
+        base.CloseMenu();
+        enchantPanel.SetActive(false);
+    }
+
+    public void BackToSelection()
+    {
+        menuPanel.SetActive(true);
+        enchantPanel.SetActive(false);
     }
 }

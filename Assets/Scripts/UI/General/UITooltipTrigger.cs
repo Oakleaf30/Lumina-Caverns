@@ -6,8 +6,11 @@ public class UITooltipTrigger : MonoBehaviour, IPointerEnterHandler, IPointerExi
     [SerializeField] private string header;
     [TextArea][SerializeField] private string body;
 
+    protected virtual bool CanShow() => true;
+
     public void OnPointerEnter(PointerEventData eventData)
     {
+        if (!CanShow()) return;
         TooltipManager.Instance.Show(header, body, transform.position);
     }
 
@@ -15,4 +18,6 @@ public class UITooltipTrigger : MonoBehaviour, IPointerEnterHandler, IPointerExi
     {
         TooltipManager.Instance.Hide();
     }
+
+    private void OnDisable() => TooltipManager.Instance?.Hide();
 }
