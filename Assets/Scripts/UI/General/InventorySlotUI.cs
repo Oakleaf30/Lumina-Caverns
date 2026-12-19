@@ -30,6 +30,14 @@ public class InventorySlotUI : MonoBehaviour
         quantityText.text = $"{BaseStorage.Current.GetQuantity(item)}/{amount}";
     }
 
+    public void SetNew(ItemData item, int amount)
+    {
+        this.item = item;
+        icon.sprite = item.icon;
+        int currentAmount = BaseStorage.Current.GetQuantity(item);
+        quantityText.text = $"{currentAmount} > {currentAmount + amount}";
+    }
+
     public void Clear()
     {
         icon.sprite = null;
