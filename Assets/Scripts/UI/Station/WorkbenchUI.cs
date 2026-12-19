@@ -25,7 +25,7 @@ public class WorkbenchUI : TabPanelUI
 
 
 
-
+    [Header("Equipment Manager")]
     [SerializeField] private PickaxeUpgradeManager pickaxeUpgrade;
     [SerializeField] private EquipmentUpgradeManager equipmentUpgrade;
 
