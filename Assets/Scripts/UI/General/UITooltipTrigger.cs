@@ -19,5 +19,9 @@ public class UITooltipTrigger : MonoBehaviour, IPointerEnterHandler, IPointerExi
         TooltipManager.Instance.Hide();
     }
 
-    private void OnDisable() => TooltipManager.Instance?.Hide();
+    private void OnDisable()
+    {
+        if (TooltipManager.Instance != null)   // Unity-aware check
+            TooltipManager.Instance.Hide();
+    }
 }

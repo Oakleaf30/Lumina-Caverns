@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -25,30 +26,24 @@ public class WorkbenchUI : TabPanelUI
 
 
 
-    [Header("Equipment Manager")]
+    [Header("References")]
     [SerializeField] private PickaxeUpgradeManager pickaxeUpgrade;
     [SerializeField] private EquipmentUpgradeManager equipmentUpgrade;
+    [SerializeField] private ItemData[] gems;
+    [SerializeField] private TabManager tabManager;
 
     [Header("General UI Elements")]
-    [SerializeField] private InventorySlotUI storageSlot;
+    [SerializeField] private GameObject upgradePanel;
     [SerializeField] private InventorySlotUI costSlot;
     [SerializeField] private Button button;
+    [SerializeField] private Button switchButton;
     [SerializeField] private TextMeshProUGUI infoText;
-
-    [Header("Pickaxe UI Elements")]
-    [SerializeField] private InventorySlotUI currentSlotP;
-    [SerializeField] private InventorySlotUI nextSlotP;
-    [SerializeField] private TMP_Dropdown dropdown;
-
-    [Header("Armour UI Elements")]
-    [SerializeField] private InventorySlotUI currentSlotA;
-    [SerializeField] private InventorySlotUI nextSlotA;
-
-    [Header("Sword UI Elements")]
-    [SerializeField] private InventorySlotUI currentSlotS;
-    [SerializeField] private InventorySlotUI nextSlotS;
+    [SerializeField] private InventorySlotUI currentSlot;
+    [SerializeField] private InventorySlotUI nextSlot;
+    
 
     private ItemData displayItem;
+    private int index = 0;
 
     public override void UpdateDisplay()
     {
@@ -59,16 +54,18 @@ public class WorkbenchUI : TabPanelUI
         bool isFlawless = nextTierIndex == pickaxe.tiers.Length - 1
                   && pickaxeIndex != 0;
 
-        PopulateDropdown(isFlawless);
+        //PopulateDropdown(isFlawless);
+
+        switchButton.gameObject.SetActive(isFlawless);
 
         var nextTier = pickaxeUpgrade.GetNextUpgradeTier();
-        displayItem = isFlawless ? GetSelectedGem() : nextTier.costItem;
+        displayItem = isFlawless ? gems[index] : nextTier.costItem;
 
         UpdateInfoText(nextTier);
 
         RefreshContainers();
 
-        storageSlot.Set(displayItem, storage.GetQuantity(displayItem));
+        //storageSlot.Set(displayItem, storage.GetQuantity(displayItem));
         costSlot.Set(displayItem, nextTier.costAmount);
 
         button.interactable = pickaxeUpgrade.CanAfford(displayItem, nextTier);
@@ -96,49 +93,62 @@ public class WorkbenchUI : TabPanelUI
         }
     }
 
-    private void PopulateDropdown(bool isFlawless)
+    //private void PopulateDropdown(bool isFlawless)
+    //{
+    //    if (!isFlawless)
+    //    {
+    //        dropdown.gameObject.SetActive(false);
+    //        return;
+    //    }
+
+    //    dropdown.gameObject.SetActive(true);
+    //    dropdown.ClearOptions();
+
+    //    List<TMP_Dropdown.OptionData> options = new List<TMP_Dropdown.OptionData>();
+    //    foreach (var gem in pickaxe.gemOptions)
+    //        options.Add(new TMP_Dropdown.OptionData(gem.displayName, gem.icon, Color.white));
+
+    //    dropdown.AddOptions(options);
+    //}
+
+    //public ItemData GetSelectedGem()
+    //{
+    //    return pickaxe.gemOptions[dropdown.value];
+    //}
+
+    public void SwitchGems()
     {
-        if (!isFlawless)
-        {
-            dropdown.gameObject.SetActive(false);
-            return;
-        }
-
-        dropdown.gameObject.SetActive(true);
-        dropdown.ClearOptions();
-
-        List<TMP_Dropdown.OptionData> options = new List<TMP_Dropdown.OptionData>();
-        foreach (var gem in pickaxe.gemOptions)
-            options.Add(new TMP_Dropdown.OptionData(gem.displayName, gem.icon, Color.white));
-
-        dropdown.AddOptions(options);
+        index = (index + 1) % gems.Length;
+        UpdateDisplay();
     }
 
-    public ItemData GetSelectedGem()
-    {
-        return pickaxe.gemOptions[dropdown.value];
-    }
-
-    public void DropdownChanged()
-    {
-        var nextTier = pickaxeUpgrade.GetNextUpgradeTier();
-        ItemData gem = GetSelectedGem();
-        button.interactable = pickaxeUpgrade.CanAfford(gem, nextTier);
-        storageSlot.Set(gem, storage.GetQuantity(gem));
-        costSlot.Set(gem, tier.costAmount);
-    }
+    //public void DropdownChanged()
+    //{
+    //    var nextTier = pickaxeUpgrade.GetNextUpgradeTier();
+    //    ItemData gem = GetSelectedGem();
+    //    button.interactable = pickaxeUpgrade.CanAfford(gem, nextTier);
+    //    storageSlot.Set(gem, storage.GetQuantity(gem));
+    //    costSlot.Set(gem, tier.costAmount);
+    //}
 
     private void RefreshContainers()
     {
-        int nextTierIndex = tierIndex + 1 >= pickaxe.tiers.Length ? 0 : tierIndex + 1;
-        currentSlotP.Set(pickaxe, tierIndex, SlotDisplayMode.Equipment);
-        nextSlotP.Set(NextPickaxe, nextTierIndex, SlotDisplayMode.Equipment);
-
-        currentSlotA.Set(Armour, 0, SlotDisplayMode.Equipment);
-        nextSlotA.Set(NextArmour, 0, SlotDisplayMode.Equipment);
-
-        currentSlotS.Set(Sword, 0, SlotDisplayMode.Equipment);
-        nextSlotS.Set(NextSword, 0, SlotDisplayMode.Equipment);
+        switch (currentCategory)
+        {
+            case GearCategory.Pickaxe:
+                int nextTierIndex = tierIndex + 1 >= pickaxe.tiers.Length ? 0 : tierIndex + 1;
+                currentSlot.Set(pickaxe, tierIndex, SlotDisplayMode.Equipment);
+                nextSlot.Set(NextPickaxe, nextTierIndex, SlotDisplayMode.Equipment);
+                break;
+            case GearCategory.Armour:
+                currentSlot.Set(Armour, 0, SlotDisplayMode.Equipment);
+                nextSlot.Set(NextArmour, 0, SlotDisplayMode.Equipment);
+                break;
+            case GearCategory.Sword:
+                currentSlot.Set(Sword, 0, SlotDisplayMode.Equipment);
+                nextSlot.Set(NextSword, 0, SlotDisplayMode.Equipment);
+                break;
+        }
     }
 
     private void RefreshArmourDisplay()
@@ -148,7 +158,7 @@ public class WorkbenchUI : TabPanelUI
         RefreshContainers();
 
         var costItem = NextArmour.costItem;
-        storageSlot.Set(costItem, storage.GetQuantity(costItem));
+        //storageSlot.Set(costItem, storage.GetQuantity(costItem));
         costSlot.Set(costItem, NextArmour.costAmount);
 
         button.interactable = equipmentUpgrade.CanAfford(costItem, NextArmour);
@@ -161,7 +171,7 @@ public class WorkbenchUI : TabPanelUI
         RefreshContainers();
 
         var costItem = NextSword.costItem;
-        storageSlot.Set(costItem, storage.GetQuantity(costItem));
+        //storageSlot.Set(costItem, storage.GetQuantity(costItem));
         costSlot.Set(costItem, NextSword.costAmount);
 
         button.interactable = equipmentUpgrade.CanAfford(costItem, NextSword);
@@ -194,6 +204,8 @@ public class WorkbenchUI : TabPanelUI
 
     private void RefreshDisplay()
     {
+        upgradePanel.SetActive(true);
+        switchButton.gameObject.SetActive(false);
         switch (currentCategory)
         {
             case GearCategory.Pickaxe:
@@ -225,5 +237,16 @@ public class WorkbenchUI : TabPanelUI
                 RefreshSwordDisplay();
                 break;
         }
+    }
+
+    public void CloseMenu()
+    {
+        tabManager.CloseMenu();
+        upgradePanel.SetActive(false);
+    }
+
+    public void BackToSelection()
+    {
+        upgradePanel.SetActive(false);
     }
 }
