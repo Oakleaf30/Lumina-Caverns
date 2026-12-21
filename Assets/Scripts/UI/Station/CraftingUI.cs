@@ -7,10 +7,12 @@ public class CraftingUI : TabPanelUI
     private BaseStorage Storage => BaseStorage.Current;
 
     [Header("UI References")]
-    [SerializeField] private InventorySlotUI slot1;
-    [SerializeField] private InventorySlotUI slot2;
-    [SerializeField] private InventorySlotUI slot3;
+    [SerializeField] private InventorySlotUI ingredientSlot;
+    [SerializeField] private InventorySlotUI ingredientSlot2;
+    [SerializeField] private InventorySlotUI itemSlot;
 
+    [SerializeField] private GameObject craftingPanel;
+    [SerializeField] private TabManager tabManager;
     [SerializeField] private Button button;
     [SerializeField] private TextMeshProUGUI infoText;
 
@@ -25,14 +27,17 @@ public class CraftingUI : TabPanelUI
 
     private void SetResources(RecipeData recipe)
     {
-        slot1.Set(recipe.ingredients[0].item, Storage.GetQuantity(recipe.ingredients[0].item));
+        craftingPanel.SetActive(true);
 
-        if (recipe.ingredients.Length > 1)
-            slot2.Set(recipe.ingredients[1].item, Storage.GetQuantity(recipe.ingredients[1].item));
-        else
-            slot2.Clear();
+        ingredientSlot.Set(recipe.ingredients[0].item, Storage.GetQuantity(recipe.ingredients[0].item));
 
-        slot3.Set(recipe.resultItem, Storage.GetQuantity(recipe.resultItem));
+        bool hasSecondIngredient = recipe.ingredients.Length > 1;
+        ingredientSlot2.gameObject.SetActive(hasSecondIngredient);
+
+        if (hasSecondIngredient)
+            ingredientSlot2.Set(recipe.ingredients[1].item, Storage.GetQuantity(recipe.ingredients[1].item));
+
+        itemSlot.Set(recipe.resultItem, Storage.GetQuantity(recipe.resultItem));
 
         currentRecipe = recipe;
         SetItemLimit();
@@ -121,5 +126,16 @@ public class CraftingUI : TabPanelUI
     {
         currentItem = SelectedItem.Amulet;
         SetResources(recipe);
+    }
+
+    public void CloseMenu()
+    {
+        tabManager.CloseMenu();
+        craftingPanel.SetActive(false);
+    }
+
+    public void BackToSelection()
+    {
+        craftingPanel.SetActive(false);
     }
 }
