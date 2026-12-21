@@ -110,23 +110,23 @@ public class CraftingUI : TabPanelUI
     private enum SelectedItem { Potion, Bomb, Amulet }
     private SelectedItem currentItem = SelectedItem.Potion;
 
-    public void OnPotionTabSelected(RecipeData recipe)
+    [SerializeField] private RecipeData[] recipes;   // order must match the enum: Potion, Bomb, Amulet
+
+    private static readonly int ItemCount = System.Enum.GetValues(typeof(SelectedItem)).Length;
+
+    public void Next() => Select((SelectedItem)(((int)currentItem + 1) % ItemCount));
+    public void Previous() => Select((SelectedItem)(((int)currentItem - 1 + ItemCount) % ItemCount));
+
+    private void Select(SelectedItem item)
     {
-        currentItem = SelectedItem.Potion;
-        SetResources(recipe);
+        currentItem = item;
+        SetResources(recipes[(int)item]);
     }
 
-    public void OnBombTabSelected(RecipeData recipe)
-    {
-        currentItem = SelectedItem.Bomb;
-        SetResources(recipe);
-    }
-
-    public void OnAmuletTabSelected(RecipeData recipe)
-    {
-        currentItem = SelectedItem.Amulet;
-        SetResources(recipe);
-    }
+    // Tabs now just pick an item, no recipe parameter needed
+    public void OnPotionTabSelected() => Select(SelectedItem.Potion);
+    public void OnBombTabSelected() => Select(SelectedItem.Bomb);
+    public void OnAmuletTabSelected() => Select(SelectedItem.Amulet);
 
     public void CloseMenu()
     {
