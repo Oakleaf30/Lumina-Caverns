@@ -24,7 +24,7 @@ public class Chest : MonoBehaviour
 
     public void InitialiseImmediate(ChestData data)
     {
-        AudioManager.Instance.Play(spawnSFX);
+        //AudioManager.Instance.Play(spawnSFX);
 
         chestData = data;
 
