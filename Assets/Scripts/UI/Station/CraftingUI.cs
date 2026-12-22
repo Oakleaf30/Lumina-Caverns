@@ -29,13 +29,13 @@ public class CraftingUI : TabPanelUI
     {
         craftingPanel.SetActive(true);
 
-        ingredientSlot.Set(recipe.ingredients[0].item, Storage.GetQuantity(recipe.ingredients[0].item));
+        ingredientSlot.SetRequired(recipe.ingredients[0].item, recipe.ingredients[0].requiredAmount);
 
         bool hasSecondIngredient = recipe.ingredients.Length > 1;
         ingredientSlot2.gameObject.SetActive(hasSecondIngredient);
 
         if (hasSecondIngredient)
-            ingredientSlot2.Set(recipe.ingredients[1].item, Storage.GetQuantity(recipe.ingredients[1].item));
+            ingredientSlot2.SetRequired(recipe.ingredients[1].item, recipe.ingredients[1].requiredAmount);
 
         itemSlot.Set(recipe.resultItem, Storage.GetQuantity(recipe.resultItem));
 

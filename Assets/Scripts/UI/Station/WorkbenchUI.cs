@@ -66,7 +66,7 @@ public class WorkbenchUI : TabPanelUI
         RefreshContainers();
 
         //storageSlot.Set(displayItem, storage.GetQuantity(displayItem));
-        costSlot.Set(displayItem, nextTier.costAmount);
+        costSlot.SetRequired(displayItem, nextTier.costAmount);
 
         button.interactable = pickaxeUpgrade.CanAfford(displayItem, nextTier);
     }
@@ -159,7 +159,7 @@ public class WorkbenchUI : TabPanelUI
 
         var costItem = NextArmour.costItem;
         //storageSlot.Set(costItem, storage.GetQuantity(costItem));
-        costSlot.Set(costItem, NextArmour.costAmount);
+        costSlot.SetRequired(costItem, NextArmour.costAmount);
 
         button.interactable = equipmentUpgrade.CanAfford(costItem, NextArmour);
     }
@@ -172,7 +172,7 @@ public class WorkbenchUI : TabPanelUI
 
         var costItem = NextSword.costItem;
         //storageSlot.Set(costItem, storage.GetQuantity(costItem));
-        costSlot.Set(costItem, NextSword.costAmount);
+        costSlot.SetRequired(costItem, NextSword.costAmount);
 
         button.interactable = equipmentUpgrade.CanAfford(costItem, NextSword);
     }

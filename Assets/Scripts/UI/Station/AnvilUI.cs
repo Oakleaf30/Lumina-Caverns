@@ -18,26 +18,25 @@ public class AnvilUI : TabPanelUI
     [SerializeField] Button emergency;
 
     [Header("References")]
-    [SerializeField] private PlayerMining mining;
     [SerializeField] private ItemData bar;
     [SerializeField] private GameEvent onDurabilityChanged;
 
-
+    private RunState RunState => GameSession.Instance.runState;
 
     public override void UpdateDisplay()
     {
-        display.Set(mining.pickaxe, mining.tierIndex, SlotDisplayMode.Equipment);
+        display.Set(RunState.pickaxe, RunState.tierIndex, SlotDisplayMode.Equipment);
 
 
         durabilityRepaired = CalculateCost();
-        preview.text = $"{mining.PickaxeDurability}/{mining.maxPickaxeDurability} > {mining.PickaxeDurability + durabilityRepaired}/{mining.maxPickaxeDurability}";
+        preview.text = $"{RunState.pickaxeDurability}/{RunState.tier.maxDurability} > {RunState.pickaxeDurability + durabilityRepaired}/{RunState.tier.maxDurability}";
 
         UpdateButtons();
     }
 
     private int CalculateCost()
     {
-        int neededDurability = mining.maxPickaxeDurability - mining.PickaxeDurability;
+        int neededDurability = RunState.tier.maxDurability - RunState.pickaxeDurability;
         cost = Mathf.CeilToInt((float)neededDurability / DurabilityPerBar);
 
         costSlot.Set(bar, Mathf.Min(storage.GetQuantity(bar), cost));
@@ -53,13 +52,13 @@ public class AnvilUI : TabPanelUI
 
     private void UpdateButtons()
     {
-        normal.interactable = storage.GetQuantity(bar) > 0 && mining.PickaxeDurability != mining.maxPickaxeDurability;
-        emergency.interactable = storage.GetQuantity(bar) == 0 && mining.PickaxeDurability < 10;
+        normal.interactable = storage.GetQuantity(bar) > 0 && RunState.pickaxeDurability != RunState.tier.maxDurability;
+        emergency.interactable = storage.GetQuantity(bar) == 0 && RunState.pickaxeDurability < 10;
     }
 
     public void NormalRepair()
     {
-        mining.PickaxeDurability += durabilityRepaired;
+        RunState.pickaxeDurability += durabilityRepaired;
         storage.RemoveItem(bar, Mathf.Min(storage.GetQuantity(bar), cost));
         UpdateDisplay();
         onDurabilityChanged.Raise();
@@ -67,7 +66,7 @@ public class AnvilUI : TabPanelUI
 
     public void EmergencyRepair()
     {
-        mining.PickaxeDurability = 10;
+        RunState.pickaxeDurability = 10;
         UpdateDisplay();
         onDurabilityChanged.Raise();
     }

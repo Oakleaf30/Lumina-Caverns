@@ -7,9 +7,10 @@ public class GeodeUI : TabPanelUI
 {
     [Header("UI Settings")]
     [SerializeField] private float lootInterval = 0.3f;
+    [SerializeField] private int openAmount = 16;
 
     [Header("UI References")]
-    [SerializeField] private InventorySlotUI slotG1;
+    [SerializeField] private InventorySlotUI geodeSlot;
     [SerializeField] private Button button;
     [SerializeField] private TextMeshProUGUI buttonText;
     [SerializeField] private GameObject slotPrefab;
@@ -20,7 +21,6 @@ public class GeodeUI : TabPanelUI
     
 
     BaseStorage Storage => BaseStorage.Current;
-    private int GeodeAmount => Storage.GetQuantity(geode);
     private int GeodePity
     {
         get => GameSession.Instance.runState.geodePity;
@@ -31,9 +31,9 @@ public class GeodeUI : TabPanelUI
 
     public override void UpdateDisplay()
     {
-        slotG1.Set(geode, GeodeAmount);
+        geodeSlot.Set(geode, Storage.GetQuantity(geode));
 
-        button.interactable = GeodeAmount == 0 && showingOpen ? false : true;
+        button.interactable = Storage.GetQuantity(geode) == 0 && showingOpen ? false : true;
     }
 
     public void ButtonClicked()
@@ -60,7 +60,7 @@ public class GeodeUI : TabPanelUI
     {
         button.interactable = false;
 
-        for (int i = 0; i < GeodeAmount; i++)
+        for (int i = 0; i < openAmount; i++)
         {
             var loot = geode.lootTable.GetRandomLoot();
             loot = CheckPity(loot);
@@ -72,7 +72,7 @@ public class GeodeUI : TabPanelUI
         }
 
         SetButtonState(false);
-        Storage.RemoveItem(geode, GeodeAmount);
+        Storage.RemoveItem(geode, openAmount);
         UpdateDisplay();
     }
 
