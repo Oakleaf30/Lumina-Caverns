@@ -16,6 +16,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private SoundData hitSFX;
     [SerializeField] private SoundData deathSFX;
     [SerializeField] private SoundData potionSFX;
+    [SerializeField] private GameEvent onRespawn;
 
     private int CurrentHealth
     {
@@ -207,5 +208,20 @@ public class PlayerHealth : MonoBehaviour
         shockwaveOnCooldown = true;
         yield return new WaitForSeconds(shockwaveCooldown);
         shockwaveOnCooldown = false;
+    }
+
+    private void OnEnable()
+    {
+        onRespawn.Subscribe(HoleDamage);
+    }
+
+    private void OnDisable()
+    {
+        onRespawn.Unsubscribe(HoleDamage);
+    }
+
+    private void HoleDamage()
+    {
+        TakeDamage(20);
     }
 }

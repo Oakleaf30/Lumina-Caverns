@@ -63,7 +63,9 @@ namespace Lumina.VisualFX
                 elapsed += Time.deltaTime;
                 float t = Mathf.Clamp01(elapsed / duration);
 
-                ApplyRotation(tf, startRot, totalRotation * t, localCentre, centreWorld);
+                Vector3 centreNow = tf.TransformPoint(localCentre);   // includes any movement so far
+                tf.rotation = startRot * Quaternion.Euler(0f, 0f, totalRotation * t);
+                tf.position += centreNow - tf.TransformPoint(localCentre);
 
                 yield return null;
             }
@@ -83,17 +85,20 @@ namespace Lumina.VisualFX
 
         public static IEnumerator MoveToTarget(Transform transform, Vector3 targetPosition, float duration)
         {
-            Vector3 startPos = transform.position;
+            Vector3 totalDelta = targetPosition - transform.position;
+            Vector3 applied = Vector3.zero;
             float time = 0f;
 
             while (time < duration)
             {
                 time += Time.deltaTime;
-                transform.position = Vector3.Lerp(startPos, targetPosition, time / duration);
+                Vector3 desired = totalDelta * Mathf.Clamp01(time / duration);
+                transform.position += desired - applied;
+                applied = desired;
                 yield return null;
             }
 
-            transform.position = targetPosition;
+            transform.position += totalDelta - applied;
         }
 
         public static IEnumerator Flash(SpriteRenderer spriteRenderer, Color color)
