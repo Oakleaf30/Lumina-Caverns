@@ -72,7 +72,9 @@ public class AudioManager : MonoBehaviour
 
     // ---------- SFX (called by direct calls AND by SoundOnEvent) ----------
 
-    public void Play(SoundData sound)
+    public void Play(SoundData sound) => Play(sound, 1f);
+
+    public void Play(SoundData sound, float pitchMultiplier)
     {
         if (sound == null || sound.clips == null || sound.clips.Length == 0) return;
 
@@ -82,7 +84,7 @@ public class AudioManager : MonoBehaviour
             return;
         lastPlayed[sound] = now;
 
-        float pitch = Random.Range(sound.pitchRange.x, sound.pitchRange.y);
+        float pitch = Random.Range(sound.pitchRange.x, sound.pitchRange.y) * pitchMultiplier;
 
         if (sound.rampPitch)
         {

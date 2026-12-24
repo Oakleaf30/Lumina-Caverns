@@ -1,0 +1,19 @@
+COZY UI SOUNDS 1.2 / 13 December 2026
+
+An OpenAI coding assistant selected and processed CC0 recordings with
+Python code for 30 sounds. Edits include trimming, transposition, filtering,
+layering, fades, additional synthesised tones and level matching. SOURCES.txt
+lists the recordings and their creators. The other 223 sounds and the 57
+classic versions use the previous synthesis process. No generative audio
+model was used. The code, documentation and audio evaluation are AI-assisted.
+Measurements are separate from listening preferences.
+
+EARLIER SYNTHESIS CREDITS
+An AI assistant wrote the synthesis script, the preview page and these
+documents: Claude (Anthropic), working in Claude Code on 10 November 2026.
+The 1.1 update (new sounds and paper changes) was written the same way
+on 16 and 17 November 2026, with the same kind of code: no samples, no AI audio.
+The "soft" timbre and the file-writing code continue the studio's earlier
+Soft Shelf script, which was written with an OpenAI coding agent on
+4 November 2026. The studio directed the work and decides what is released.
+

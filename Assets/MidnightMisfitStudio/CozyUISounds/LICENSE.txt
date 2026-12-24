@@ -1,0 +1,61 @@
+COZY UI SOUNDS -- SOURCE-ASSET LICENCE v1
+Product version 1.2 . 13 December 2026 (terms unchanged from 1.0)
+Publisher brand: Midnight Misfit Studio
+Licensor: the seller identified in the original lawful purchase record and its
+linked legal notice. Support: midnightmisfitstudio.support@gmail.com
+This is the licence for this independently distributed bundle, not a Unity
+Asset Store purchase or an endorsement by itch.io or any engine vendor.
+
+1. Scope and permission
+After lawful acquisition from the rights holder, one purchaser (one individual
+or legal entity) may copy, modify and use the supplied original audio files,
+source, metadata, tools and documentation in unlimited personal, educational
+and commercial finished games, applications, rendered images, videos and films,
+and publish, distribute and sell those finished works. This permission is
+worldwide, non-exclusive and perpetual for the acquired version, with no usage
+royalty, revenue cap, project count or public credit requirement. Editable
+source use in other compatible tools is permitted. Ownership is not
+transferred. Your own original contributions remain yours. The grant covers
+only rights the licensor can grant; exclusive copyright or design rights are
+not promised. AI-AND-ORIGIN.txt discloses the actual AI-assisted production
+method.
+
+2. Team and client work
+Your employees/contractors may use source copies only as necessary for your
+projects under these terms. They obtain no independent right to retain/reuse
+the assets for unrelated projects after that work. A client may receive a
+finished project; receiving reusable source assets for independent ongoing use
+requires their own licence or written permission. Unrelated businesses do not
+share one purchase merely because owners or staff overlap. Keep this licence
+and the origin notice with authorised working source copies, not necessarily
+in the visible game credits.
+
+3. Redistribution boundary
+Do not resell, give away, publish or sublicense the original or modified
+underlying assets as standalone files, raw downloads, source libraries,
+sound packs or templates whose principal value is supplying these assets.
+Do not place reusable source assets in a public repository or grant a third
+party rights to extract/resell them. Normal data embedded in a finished product
+and needed to run it is permitted; perfect extraction resistance is not required.
+Do not relicense these underlying assets under terms granting broader source
+redistribution rights. You may separately license your own original work.
+Sounds you create yourself with a changed copy of the generator script are
+your own work, as long as they are not the supplied files under a new name.
+
+4. Technical scope and support
+This acquired version is covered; no future feature, engine/pipeline support,
+indefinite updates or lifetime support is promised. See README.txt for actual
+formats and limits. This is a static set of short audio files and a generator
+script, not a complete audio system. Ending sales/support does not revoke
+valid acquired use rights. Python, numpy, browsers and other software are not
+included and retain their own terms. No third-party asset licence is being
+sublicensed.
+
+5. Mandatory rights
+Nothing excludes non-waivable consumer rights, statutory remedies or liability
+that applicable law does not permit to be limited. Refund handling follows
+the actual purchase platform, seller offer and mandatory law; no blanket
+no-refund condition is imposed here. No governing law or venue is invented.
+Contact the actual seller for a different written permission.
+
+The original CC0 recordings listed in SOURCES.txt remain available under CC0.

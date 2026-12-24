@@ -1,0 +1,66 @@
+Freesound recordings via FSD50K (compressed audio). CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+
+104002  Wood_Knocks_Muffled_1.aif  /  RutgerMuller  https://freesound.org/people/RutgerMuller/sounds/104002/
+137081  Wood Pat 02  /  chaosportal  https://freesound.org/people/chaosportal/sounds/137081/
+137084  Wood Pat 07  /  chaosportal  https://freesound.org/people/chaosportal/sounds/137084/
+154780  Knocking on Wooden Bedroom Door.wav  /  jpkweli  https://freesound.org/people/jpkweli/sounds/154780/
+161552  glockenspiel C soft long.wav  /  frubu  https://freesound.org/people/frubu/sounds/161552/
+202018  singing bell hit 1.wav  /  ryancacophony  https://freesound.org/people/ryancacophony/sounds/202018/
+255622  Wine Glass Hit G4  /  spectral9  https://freesound.org/people/spectral9/sounds/255622/
+255624  Wine Glass Hit F#4  /  spectral9  https://freesound.org/people/spectral9/sounds/255624/
+255651  Wine Glass Hit A5  /  spectral9  https://freesound.org/people/spectral9/sounds/255651/
+255654  Wine Glass Hit C6  /  spectral9  https://freesound.org/people/spectral9/sounds/255654/
+255658  Wine Glass Hit B4  /  spectral9  https://freesound.org/people/spectral9/sounds/255658/
+273883  Windchime G3.wav  /  beskhu  https://freesound.org/people/beskhu/sounds/273883/
+273886  Windchime C3 b.wav  /  beskhu  https://freesound.org/people/beskhu/sounds/273886/
+273887  Windchime C3 a.wav  /  beskhu  https://freesound.org/people/beskhu/sounds/273887/
+273888  Windchime D3 b.wav  /  beskhu  https://freesound.org/people/beskhu/sounds/273888/
+320456  Notebook close  /  Kukensius  https://freesound.org/people/Kukensius/sounds/320456/
+373577  Marimba - B3 (Marimba_hit_Outrigger_B2_loud_01.wav)  /  Samulis  https://freesound.org/people/Samulis/sounds/373577/
+373580  Marimba - C5 (Marimba_hit_Outrigger_C4_loud_01.wav)  /  Samulis  https://freesound.org/people/Samulis/sounds/373580/
+373581  Marimba - C7 (Marimba_hit_Outrigger_C6_loud_01.wav)  /  Samulis  https://freesound.org/people/Samulis/sounds/373581/
+373583  Marimba - E#4 (Marimba_hit_Outrigger_F3_loud_01.wav)  /  Samulis  https://freesound.org/people/Samulis/sounds/373583/
+373584  Marimba - E#6 (Marimba_hit_Outrigger_F5_loud_01.wav)  /  Samulis  https://freesound.org/people/Samulis/sounds/373584/
+373585  Marimba - F#3 (Marimba_hit_Outrigger_G2_loud_01.wav)  /  Samulis  https://freesound.org/people/Samulis/sounds/373585/
+374699  Xylophone - C4 (Xylo_Medium_C4_ff_01_far.wav)  /  Samulis  https://freesound.org/people/Samulis/sounds/374699/
+374701  Xylophone - C6 (Xylo_Medium_C6_ff_01_far.wav)  /  Samulis  https://freesound.org/people/Samulis/sounds/374701/
+374703  Xylophone - F#3 (Xylo_Medium_G3_ff_01_far.wav)  /  Samulis  https://freesound.org/people/Samulis/sounds/374703/
+374706  Xylophone - F#6 (Xylo_Medium_G6_ff_01_far.wav)  /  Samulis  https://freesound.org/people/Samulis/sounds/374706/
+395095  knock on door - wood.wav  /  Kaito123  https://freesound.org/people/Kaito123/sounds/395095/
+398496  wind chimes - single 04.wav  /  Anthousai  https://freesound.org/people/Anthousai/sounds/398496/
+413761  Celesta_C#4.wav  /  pjcohen  https://freesound.org/people/pjcohen/sounds/413761/
+426815  paper_rustle_2.wav  /  StarTowerStudio  https://freesound.org/people/StarTowerStudio/sounds/426815/
+426816  paper_rustle_1.wav  /  StarTowerStudio  https://freesound.org/people/StarTowerStudio/sounds/426816/
+
+Processed sounds and recording IDs in layer order
+cozyui_bell_open_03.wav   426816, 398496
+cozyui_bell_close_03.wav   202018, 320456
+cozyui_wood_open_03.wav   137081, 426815, 395095
+cozyui_soft_open_03.wav   426816, 373577
+cozyui_wood_close_03.wav   154780, 137084
+cozyui_soft_close_03.wav   373585, 320456
+cozyui_wood_slider_04.wav   374699, 104002
+cozyui_wood_slider_05.wav   374703, 137084
+cozyui_bell_coin_02.wav   255651, 161552
+cozyui_bell_coin_03.wav   273883, 255654
+cozyui_bell_coin_04.wav   255624, 273888, 255622, 398496
+cozyui_bell_notify_03.wav   413761, 161552, 202018
+cozyui_bell_notify_02.wav   273886, 398496, 273887
+cozyui_bell_levelup_02.wav   413761, 374703, 398496, 273883, 202018, 161552, 373580
+cozyui_bell_slider_04.wav   161552
+cozyui_bell_slider_05.wav   273886
+cozyui_bell_notify_04.wav   273887, 273887, 273887
+cozyui_bell_hover_05.wav   374701, 161552
+cozyui_bell_hover_04.wav   398496, 426816
+cozyui_bell_notify_01.wav   413761, 202018
+cozyui_bell_coin_01.wav   255658, 273888
+cozyui_bell_pop_03.wav   273886, 374703
+cozyui_bell_pop_04.wav   374706, 398496
+cozyui_bell_open_05.wav   426816, 413761
+cozyui_soft_slider_04.wav   373583
+cozyui_soft_slider_05.wav   373585
+cozyui_soft_coin_02.wav   373580, 255651
+cozyui_soft_coin_03.wav   373583, 374699, 255654
+cozyui_wood_notify_02.wav   373584, 373581, 374703, 137084
+cozyui_wood_open_05.wav   426815, 154780, 137084

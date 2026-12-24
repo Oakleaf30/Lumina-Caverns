@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
 
 public class FurnaceUI : StationUI
 {
@@ -14,6 +15,11 @@ public class FurnaceUI : StationUI
     [SerializeField] private Slider slider;
     [SerializeField] private Button button;
     [SerializeField] private RecipeData recipe;
+
+    [Header("SFX")]
+    [SerializeField] SoundData smeltStartSound;
+    [SerializeField] SoundData smeltEndSound;
+    [SerializeField] float endDelay = 0.4f;
 
     private int quantity;
 
@@ -57,5 +63,13 @@ public class FurnaceUI : StationUI
         storage.AddItem(recipe.resultItem, quantity);
 
         SetResources();
+        StartCoroutine(PlaySmeltSounds());
+    }
+
+    IEnumerator PlaySmeltSounds()
+    {
+        AudioManager.Instance.Play(smeltStartSound);
+        yield return new WaitForSecondsRealtime(endDelay);
+        AudioManager.Instance.Play(smeltEndSound);
     }
 }
