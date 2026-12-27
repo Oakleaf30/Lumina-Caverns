@@ -28,14 +28,21 @@ public class TooltipManager : MonoBehaviour
     {
         panel.SetActive(true);
         headerText.text = header;
-        bodyText.text = body;
+
+        bool hasBody = !string.IsNullOrEmpty(body);
+        bodyText.gameObject.SetActive(hasBody);
+
+        if (hasBody)
+        {
+            bodyText.text = body;
+
+            float preferredWidth = bodyText.GetPreferredValues(body, maxWidth, 0).x;
+            bodyText.textWrappingMode = preferredWidth > maxWidth
+                ? TextWrappingModes.Normal
+                : TextWrappingModes.NoWrap;
+        }
+
         PositionNearCursor(screenPos);
-
-        float preferredWidth = bodyText.GetPreferredValues(body, maxWidth, 0).x;
-        bodyText.textWrappingMode = preferredWidth > maxWidth
-            ? TextWrappingModes.Normal
-            : TextWrappingModes.NoWrap;
-
         LayoutRebuilder.ForceRebuildLayoutImmediate(panelRect);
     }
 

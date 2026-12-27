@@ -1,4 +1,5 @@
 using System.Collections;
+using Lumina.VisualFX;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,7 +19,11 @@ public class GeodeUI : TabPanelUI
 
     [Header("References")]
     [SerializeField] private GeodeData geode;
-    
+    [SerializeField] private SoundData openSFX;
+    [SerializeField] private SoundData popSFX;
+    [SerializeField] private SoundData rareSFX;
+    [SerializeField] private SoundData claimSFX;
+
 
     BaseStorage Storage => BaseStorage.Current;
     private int GeodePity
@@ -42,11 +47,13 @@ public class GeodeUI : TabPanelUI
         {
             StartCoroutine(OpenGeodes());
             SetButtonState(false);
+            AudioManager.Instance.Play(openSFX);
         }
         else
         {
             ClaimLoot();
             SetButtonState(true);
+            AudioManager.Instance.Play(claimSFX);
         }
     }
 
@@ -64,6 +71,7 @@ public class GeodeUI : TabPanelUI
         {
             var loot = geode.lootTable.GetRandomLoot();
             loot = CheckPity(loot);
+            CheckSFX(loot);
             GameObject slot = Instantiate(slotPrefab, lootContainer);
             slot.GetComponent<InventorySlotUI>().Set(loot.item, loot.amount);
             Storage.AddItem(loot.item, loot.amount);
@@ -95,5 +103,13 @@ public class GeodeUI : TabPanelUI
 
         GeodePity = 0;
         return geode.lootTable.pityReward;
+    }
+
+    private void CheckSFX(ItemAmount loot)
+    {
+        if (loot.item.category == ItemCategory.Gem)
+            AudioManager.Instance.Play(rareSFX);
+        else
+            AudioManager.Instance.Play(popSFX);
     }
 }
