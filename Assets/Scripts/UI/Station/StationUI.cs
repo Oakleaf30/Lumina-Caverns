@@ -24,19 +24,23 @@ public abstract class StationUI : MonoBehaviour
         CloseMenu();
     }
 
-    // Opens the screen and pauses the game
+    private bool isOpen;
+
     protected virtual void OpenMenu()
     {
+        isOpen = true;
         if (menuPanel != null) menuPanel.SetActive(true);
         Time.timeScale = 0f;
         EventSystem.current.SetSelectedGameObject(null);
         onUIOpen.Raise();
     }
 
-    // Closes the screen, unpauses the game, and notifies other systems
     public virtual void CloseMenu()
     {
-        menuPanel.SetActive(false);
+        if (!isOpen) return;
+        isOpen = false;
+
+        if (menuPanel != null) menuPanel.SetActive(false);
         Time.timeScale = 1f;
         onUIClose.Raise();
     }

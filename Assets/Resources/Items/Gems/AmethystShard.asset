@@ -16,3 +16,6 @@ MonoBehaviour:
   displayName: Amethyst Shard
   icon: {fileID: -3593298685611286364, guid: 9e76712f3c2ea4b4492c57f7926c52fa, type: 3}
   category: 1
+  info: 
+  combinesInto: {fileID: 11400000, guid: d5dc2e1fd51cbab4aacdd4aac1535754, type: 2}
+  combineAmount: 9

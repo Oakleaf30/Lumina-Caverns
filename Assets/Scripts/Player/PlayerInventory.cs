@@ -17,14 +17,14 @@ public class PlayerInventory : ItemContainer
 
     private void OnEnable()
     {
-        onBaseReturn.Subscribe(ReturnToBase);
-        onPlayerDeath.Subscribe(ApplyDeathPenalty);
+        //onBaseReturn.Subscribe(ReturnToBase);
+        onBaseReturn.Subscribe(ApplyDeathPenalty);
     }
 
     private void OnDisable()
     {
-        onBaseReturn.Unsubscribe(ReturnToBase);
-        onPlayerDeath.Unsubscribe(ApplyDeathPenalty);
+        //onBaseReturn.Unsubscribe(ReturnToBase);
+        onBaseReturn.Unsubscribe(ApplyDeathPenalty);
     }
 
     private void Start()
@@ -41,14 +41,14 @@ public class PlayerInventory : ItemContainer
         }
     }
 
-    private void ReturnToBase()
-    {
-        AudioManager.Instance.Play(SFX);
-        AudioManager.Instance.PlayBaseMusic();
-        DepositItems();
-        GameSession.Instance.ExitMines();
+    //private void ReturnToBase()
+    //{
+    //    AudioManager.Instance.Play(SFX);
+    //    AudioManager.Instance.PlayBaseMusic();
+    //    DepositItems();
+    //    GameSession.Instance.ExitMines();
 
-    }
+    //}
 
     public override void AddItem(ItemData item, int amount)
     {
@@ -68,10 +68,11 @@ public class PlayerInventory : ItemContainer
     public void ApplyDeathPenalty()
     {
         if (RunState.amuletActive)
+        {
             Storage.RemoveItem(amulet, 1);
+            DepositItems();
+        }
         else
             items.Clear();
-
-        ReturnToBase();
     }
 }

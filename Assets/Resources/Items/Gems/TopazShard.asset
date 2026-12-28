@@ -16,3 +16,6 @@ MonoBehaviour:
   displayName: Topaz Shard
   icon: {fileID: 1764505324781306403, guid: cd06f8893ee64484898af942e52718d4, type: 3}
   category: 1
+  info: 
+  combinesInto: {fileID: 11400000, guid: 9757768cc32a0f441aa30f9d6123748f, type: 2}
+  combineAmount: 9

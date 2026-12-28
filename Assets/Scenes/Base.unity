@@ -20216,6 +20216,7 @@ MonoBehaviour:
     currentFloor: 0
     cauldronFloorTracker: 0
   pickaxeRegistry: {fileID: 11400000, guid: 0ae36b4c5d0c50b4aa2db3baada6a9fe, type: 2}
+  onBaseReturn: {fileID: 11400000, guid: 744ae010b9e263241968556775472a9c, type: 2}
   autosaveInterval: 60
 --- !u!4 &1824044001
 Transform:

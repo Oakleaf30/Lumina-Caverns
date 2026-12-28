@@ -8,6 +8,7 @@ public class GameSession : MonoBehaviour
     public RunState runState;
 
     [SerializeField] private EquipmentRegistry pickaxeRegistry;
+    [SerializeField] private GameEvent onBaseReturn;
 
     [SerializeField] private float autosaveInterval = 1f;
     private float _autosaveTimer;
@@ -76,9 +77,11 @@ public class GameSession : MonoBehaviour
 
     public void ExitMines()
     {
+        onBaseReturn.Raise();
         SaveGame();
         SaveManager.DeleteTempSave();
         ScreenFader.Instance.TransitionToScene("Base");
         runState.currentFloor = 0;
+        AudioManager.Instance.PlayBaseMusic();
     }
 }

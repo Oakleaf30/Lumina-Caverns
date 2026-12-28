@@ -23,10 +23,18 @@ public class ItemContainer : MonoBehaviour
 
     public virtual void AddItem(ItemData item, int amount)
     {
-        if (items.ContainsKey(item))
-            items[item] += amount;
+        items.TryGetValue(item, out int count);   // count is 0 if not found
+        count += amount;
+
+        if (item.combinesInto != null && count >= item.combineAmount)
+        {
+            items[item] = count % item.combineAmount;   // keep leftover shards
+            AddItem(item.combinesInto, count / item.combineAmount);
+        }
         else
-            items[item] = amount;
+        {
+            items[item] = count;
+        }
 
         if (item.itemId == "potion")
             onPotionCountChanged.Raise();

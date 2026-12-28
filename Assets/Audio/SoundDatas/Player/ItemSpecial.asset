@@ -15,7 +15,7 @@ MonoBehaviour:
   clips:
   - {fileID: 8300000, guid: b07c8584aa392f54bb0cdd662e342d76, type: 3}
   volume: 0.5
-  pitchRange: {x: 0.9, y: 1.1}
+  pitchRange: {x: 1, y: 1}
   cooldown: 0.05
   rampPitch: 1
   rampSemitones: 1

@@ -13,6 +13,10 @@ public class ItemData : ScriptableObject
 
     [TextArea]
     public string info;
+
+    [Header("Combining (leave empty if not used)")]
+    public ItemData combinesInto;
+    [Min(1)] public int combineAmount = 9;
 }
 
 public enum EquipmentCategory { Pickaxe, Sword, Armour }
